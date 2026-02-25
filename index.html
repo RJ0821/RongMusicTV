@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rong Music | Distribución, Redes y Crecimiento</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+body {
+font-family: 'Inter', sans-serif;
+background-color: #F8FAFC;
+color: #0F172A;
+scroll-behavior: smooth;
+}
+
+.chart-container {
+position: relative;
+width: 100%;
+max-width: 100%;
+margin: 0 auto;
+height: 260px;
+}
+
+@media (min-width: 768px) {
+.chart-container {
+height: 340px;
+}
+}
+
+.card-hover:hover {
+transform: translateY(-4px);
+box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
+}
+
+.glass-effect {
+background: rgba(255, 255, 255, 0.9);
+backdrop-filter: blur(10px);
+}
+
+.transition-standard {
+transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.brand-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.brand-fb { background-color: #1877F2; }
+.brand-yt { background-color: #FF0000; }
+.brand-tg { background-color: #26A5E4; }
+.social-logo-svg {
+width: 38px;
+height: 38px;
+fill: white;
+}
+
+@media (min-width: 768px) {
+.social-logo-svg {
+width: 48px;
+height: 48px;
+}
+}
+</style>
+<!-- Chosen Palette: Indigo Professional - Optimizado para legibilidad móvil y desktop. -->
+<!-- Application Structure Plan:
+1. Hero: Propuesta de valor con botones duales (Bot y Canal Oficial).
+2. Servicios: Grid responsivo con pestañas de detalle.
+3. Beneficios: Segmentación según la etapa del artista.
+4. Comparativa: Análisis visual mediante Chart.js.
+5. Comunidad: Hub de redes sociales con logos SVG.
+-->
+<!-- CONFIRMATION: NO SVG graphics used for decoration. NO Mermaid JS used. -->
+</head>
+<body class="flex flex-col min-h-screen">
+
+<!-- Navegación -->
+<nav class="sticky top-0 z-50 glass-effect border-b border-gray-200">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-16 items-center">
+<div class="flex items-center space-x-2">
+<span class="text-xl md:text-2xl font-black text-indigo-600 tracking-tighter uppercase">RONG MUSIC</span>
+</div>
+<div class="hidden md:flex space-x-8">
+<a href="#servicios" class="text-sm font-semibold text-gray-600 hover:text-indigo-600 transition-standard">Servicios</a>
+<a href="#beneficios" class="text-sm font-semibold text-gray-600 hover:text-indigo-600 transition-standard">Beneficios</a>
+<a href="#comunidad" class="text-sm font-semibold text-gray-600 hover:text-indigo-600 transition-standard">Comunidad</a>
+</div>
+<div>
+<a href="https://t.me/RongMusicBot" target="_blank" class="bg-indigo-600 text-white px-5 py-2 rounded-full text-xs md:text-sm font-bold hover:bg-indigo-700 transition-standard shadow-md">
+BOT 🚀
+</a>
+</div>
+</div>
+</div>
+</nav>
+
+<!-- Hero -->
+<section class="relative bg-white pt-12 pb-16 md:pt-24 md:pb-32 overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+<h1 class="text-4xl md:text-7xl font-extrabold text-gray-900 mb-6 tracking-tight leading-tight">
+Impulsa tu música con <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Estrategia Real</span>
+</h1>
+<p class="max-w-2xl mx-auto text-base md:text-xl text-gray-500 mb-10 px-2 leading-relaxed">
+Intermediamos con las mejores plataformas, gestionamos tus redes sociales y potenciamos tu alcance. Todo bajo los mejores precios del mercado.
+</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4 px-4">
+<a href="https://t.me/RongMusicBot" target="_blank" class="w-full sm:w-auto px-10 py-4 bg-gray-900 text-white rounded-xl font-bold text-lg hover:bg-black transition-standard shadow-xl text-center">
+Empezar con el Bot
+</a>
+<a href="https://t.me/RongMusicTV" target="_blank" class="w-full sm:w-auto px-10 py-4 bg-white text-gray-900 border-2 border-gray-200 rounded-xl font-bold text-lg hover:border-indigo-600 transition-standard text-center">
+Canal Oficial de Telegram
+</a>
+</div>
+</div>
+</section>
+
+<!-- SECCIÓN DE SERVICIOS -->
+<section id="servicios" class="py-16 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="mb-12 text-center md:text-left">
+<h2 class="text-3xl font-bold text-gray-900 mb-4">Servicios Integrales</h2>
+<p class="text-gray-600 text-base md:text-lg max-w-3xl">
+Más que distribución, somos tu equipo de gestión digital. Toca una tarjeta para ver más.
+</p>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-10">
+<div onclick="showTab('dist')" class="bg-white p-6 md:p-8 rounded-2xl border-2 border-indigo-600 bg-indigo-50 cursor-pointer card-hover transition-standard" id="card-dist">
+<div class="text-3xl mb-4">🌍</div>
+<h3 class="text-lg md:text-xl font-bold mb-1">Distribución</h3>
+<p class="text-gray-500 text-sm">Streaming global y regalías claras.</p>
+</div>
+<div onclick="showTab('verif')" class="bg-white p-6 md:p-8 rounded-2xl border border-gray-200 cursor-pointer card-hover transition-standard" id="card-verif">
+<div class="text-3xl mb-4">💎</div>
+<h3 class="text-lg md:text-xl font-bold mb-1">Check Azul</h3>
+<p class="text-gray-500 text-sm">Verificación oficial de perfiles.</p>
+</div>
+<div onclick="showTab('ads')" class="bg-white p-6 md:p-8 rounded-2xl border border-gray-200 cursor-pointer card-hover transition-standard" id="card-ads">
+<div class="text-3xl mb-4">📱</div>
+<h3 class="text-lg md:text-xl font-bold mb-1">Redes & Ads</h3>
+<p class="text-gray-500 text-sm">Publicidad y gestión de cuentas.</p>
+</div>
+<div onclick="showTab('edu')" class="bg-white p-6 md:p-8 rounded-2xl border border-gray-200 cursor-pointer card-hover transition-standard" id="card-edu">
+<div class="text-3xl mb-4">🎬</div>
+<h3 class="text-lg md:text-xl font-bold mb-1">Educación</h3>
+<p class="text-gray-500 text-sm">Tutoriales y video blogs expertos.</p>
+</div>
+</div>
+
+<div id="detail-panel" class="bg-white p-6 md:p-10 rounded-3xl shadow-sm border border-gray-100 min-h-[200px] flex items-center">
+<div id="detail-content" class="transition-opacity duration-300 w-full">
+<h3 class="text-xl md:text-2xl font-bold text-indigo-600 mb-4">Distribución Global</h3>
+<p class="text-gray-700 text-sm md:text-lg mb-6 leading-relaxed">
+Subimos tu música a más de 150 plataformas incluyendo Spotify y Apple Music. Gestión transparente a través de nuestro bot oficial de Telegram con reportes detallados y cobro fácil.
+</p>
+<ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+<li class="flex items-center text-gray-600"><span class="mr-2 text-indigo-500 font-bold">✓</span> Subidas sin límites</li>
+<li class="flex items-center text-gray-600"><span class="mr-2 text-indigo-500 font-bold">✓</span> Soporte directo 24/7</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECCIÓN DE BENEFICIOS -->
+<section id="beneficios" class="py-16 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="lg:grid lg:grid-cols-2 lg:gap-20 items-center">
+<div class="mb-12 lg:mb-0">
+<h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6 text-center lg:text-left">Beneficios para el Artista</h2>
+<p class="text-base md:text-lg text-gray-600 mb-8 text-center lg:text-left leading-relaxed">
+Estrategias personalizadas para que tu música no se detenga. Ofrecemos los mejores precios del mercado actual.
+</p>
+
+<div class="flex flex-col space-y-4">
+<button onclick="switchProfile('new')" id="btn-profile-new" class="w-full text-left p-6 rounded-2xl border-2 border-indigo-600 bg-indigo-50 transition-standard shadow-sm">
+<span class="block font-bold text-lg md:text-xl text-indigo-900">Nuevos Talentos</span>
+<span class="block text-sm text-indigo-700">Aprende con nuestros video blogs tutoriales.</span>
+</button>
+<button onclick="switchProfile('pro')" id="btn-profile-pro" class="w-full text-left p-6 rounded-2xl border-2 border-gray-100 hover:border-indigo-300 transition-standard shadow-sm">
+<span class="block font-bold text-lg md:text-xl text-gray-900">Artistas Pro</span>
+<span class="block text-sm text-gray-500">Gestión de Ads y redes para escala global.</span>
+</button>
+</div>
+
+<div id="profile-details" class="mt-8 p-6 bg-gray-50 rounded-2xl border border-gray-100">
+<h4 class="font-bold text-indigo-600 text-base mb-4 uppercase tracking-wider">¿Qué incluimos?</h4>
+<ul class="space-y-4 text-sm md:text-base text-gray-700" id="profile-list">
+<li class="flex items-start"><span class="mr-3 text-xl">🎥</span> Video blogs tutoriales de cómo empezar tu carrera musical.</li>
+<li class="flex items-start"><span class="mr-3 text-xl">🌐</span> Asistencia en creación y gestión de cuentas sociales.</li>
+<li class="flex items-start"><span class="mr-3 text-xl">💸</span> Los precios más competitivos del mercado.</li>
+</ul>
+</div>
+</div>
+
+<div class="w-full">
+<div class="bg-indigo-900 rounded-3xl p-6 md:p-10 shadow-2xl relative overflow-hidden">
+<h3 class="text-white text-xl font-bold mb-8 text-center">Crecimiento Proyectado (Ads + Gestión)</h3>
+<div class="chart-container">
+<canvas id="reachChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECCIÓN COMPARATIVA -->
+<section id="comparativa" class="py-16 bg-gray-50 border-t border-gray-200">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="bg-white p-6 md:p-10 rounded-3xl shadow-sm border border-gray-100 order-2 lg:order-1">
+<div class="chart-container">
+<canvas id="radarChart"></canvas>
+</div>
+</div>
+<div class="space-y-10 order-1 lg:order-2">
+<div class="text-center lg:text-left">
+<h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Por qué elegir Rong Music</h2>
+<p class="text-gray-600 text-base md:text-lg">Damos el soporte que las distribuidoras tradicionales ignoran.</p>
+</div>
+<div class="grid grid-cols-1 gap-8">
+<div class="flex items-start">
+<div class="bg-indigo-600 p-3 rounded-xl text-white mr-5 font-bold shrink-0">ADS</div>
+<div>
+<h3 class="text-xl font-bold text-gray-900">Instagram Oficial</h3>
+<p class="text-gray-600 text-sm md:text-base">Promocionamos tus contenidos directamente en nuestra cuenta oficial de Instagram.</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="bg-indigo-600 p-3 rounded-xl text-white mr-5 font-bold shrink-0">$$$</div>
+<div>
+<h3 class="text-xl font-bold text-gray-900">Mejores Precios</h3>
+<p class="text-gray-600 text-sm md:text-base">Mantenemos las tarifas más bajas para que conserves la mayor parte de tus ingresos.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HUB DE COMUNIDAD CON LOGOS OFICIALES -->
+<section id="comunidad" class="py-16 bg-white overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Conéctate con Rong Music</h2>
+<p class="text-base md:text-lg text-gray-600 mb-12 max-w-2xl mx-auto px-4">
+Tutoriales, video blogs y novedades. Síguenos en todas nuestras plataformas oficiales.
+</p>
+
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 px-2">
+<!-- Instagram -->
+<a href="https://www.instagram.com/rong.music.tv?igsh=MW02ZTM1bWFnNmZnNA==" target="_blank" class="p-8 md:p-12 rounded-3xl brand-ig text-white card-hover transition-standard shadow-lg flex flex-col items-center justify-center">
+<div class="mb-4">
+<svg class="social-logo-svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+</div>
+<span class="font-bold text-sm md:text-base uppercase tracking-tighter">Instagram</span>
+</a>
+
+<!-- Facebook -->
+<a href="https://www.facebook.com/RongMusicPage?mibextid=ZbWKwL" target="_blank" class="p-8 md:p-12 rounded-3xl brand-fb text-white card-hover transition-standard shadow-lg flex flex-col items-center justify-center">
+<div class="mb-4">
+<svg class="social-logo-svg" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+</div>
+<span class="font-bold text-sm md:text-base uppercase tracking-tighter">Facebook</span>
+</a>
+
+<!-- YouTube -->
+<a href="https://youtube.com/@rongmusictv?si=zWMp6V21spfi_Ur5" target="_blank" class="p-8 md:p-12 rounded-3xl brand-yt text-white card-hover transition-standard shadow-lg flex flex-col items-center justify-center">
+<div class="mb-4">
+<svg class="social-logo-svg" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+</div>
+<span class="font-bold text-sm md:text-base uppercase tracking-tighter">YouTube</span>
+</a>
+
+<!-- Telegram -->
+<a href="https://t.me/RongMusicTV" target="_blank" class="p-8 md:p-12 rounded-3xl brand-tg text-white card-hover transition-standard shadow-lg flex flex-col items-center justify-center">
+<div class="mb-4">
+<svg class="social-logo-svg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.303.48-.429-.012-1.253-.245-1.865-.444-.754-.245-1.352-.375-1.3-.791.027-.217.327-.44.898-.67 3.513-1.53 5.854-2.54 7.025-3.03 3.344-1.397 4.038-1.64 4.491-1.642z"/></svg>
+</div>
+<span class="font-bold text-sm md:text-base uppercase tracking-tighter">Telegram</span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-950 text-gray-400 py-16">
+<div class="max-w-7xl mx-auto px-4 text-center md:text-left grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="md:col-span-1">
+<span class="text-2xl font-black text-white tracking-tighter">RONG MUSIC</span>
+<p class="mt-4 text-sm max-w-xs mx-auto md:mx-0 leading-relaxed">
+Tu socio estratégico en distribución musical y crecimiento digital. Maximizamos el impacto de tu música.
+</p>
+</div>
+<div class="grid grid-cols-2 gap-8 md:col-span-2">
+<div>
+<h4 class="text-white font-bold mb-6 text-xs uppercase tracking-widest">Plataforma</h4>
+<ul class="space-y-3 text-xs">
+<li><a href="https://t.me/RongMusicBot" class="hover:text-white transition-standard underline decoration-indigo-500 underline-offset-4">Bot Oficial</a></li>
+<li><a href="https://t.me/RongMusicTV" class="hover:text-white transition-standard">Canal Oficial</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 text-xs uppercase tracking-widest">Ayuda</h4>
+<ul class="space-y-3 text-xs">
+<li><a href="https://youtube.com/@rongmusictv?si=zWMp6V21spfi_Ur5" class="hover:text-white transition-standard">Video Blogs</a></li>
+<li><a href="https://www.instagram.com/rong.music.tv" class="hover:text-white transition-standard">Instagram</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="mt-16 pt-8 border-t border-gray-900 text-center text-[10px] md:text-xs">
+<p>&copy; 2024 Rong Music. Potenciando el talento musical independiente.</p>
+</div>
+</footer>
+
+<script>
+const services = {
+dist: {
+title: "Distribución Global",
+content: "Subimos tu música a Spotify, Apple Music, YouTube Music y más de 150 plataformas en tiempo récord. Gestión transparente a través de nuestro bot oficial con reportes de regalías claros.",
+items: ["Sin límites de subida", "Reportes rápidos", "Pago directo", "Gestión vía Telegram"]
+},
+verif: {
+title: "Check Azul de Verificación",
+content: "Gestionamos tu perfil oficial de artista para generar confianza inmediata en tus oyentes y dar un aspecto profesional a tus plataformas.",
+items: ["Spotify Official", "YouTube Artist Channel", "Autoridad de Marca", "Acceso a Datos Pro"]
+},
+ads: {
+title: "Redes & Publicidad",
+content: "Asistencia integral en redes sociales. Publicamos tus contenidos en nuestro Instagram oficial y gestionamos estrategias de Ads para un alcance real.",
+items: ["Ads en Instagram", "Estrategia de Perfiles", "Alcance Segmentado", "Gestión Profesional"]
+},
+edu: {
+title: "Educación & Blogs",
+content: "Ofrecemos ayuda a los artistas con videos blog y tutoriales exclusivos sobre cómo empezar su carrera desde cero y gestionar sus regalías.",
+items: ["Tutoriales YouTube", "Blogs Informativos", "Guías Paso a Paso", "Marketing Musical"]
+}
+};
+
+const profiles = {
+new: {
+items: [
+"🎥 Video blogs tutoriales de cómo empezar tu carrera musical.",
+"🌐 Asistencia en creación y gestión de cuentas sociales.",
+"📉 Estrategias de alcance diseñadas para captar fans.",
+"💰 Los mejores precios del mercado para nuevos talentos."
+]
+},
+pro: {
+items: [
+"🚀 Gestión optimizada de regalías y catálogos masivos.",
+"💎 Prioridad en procesos de verificación de perfiles.",
+"📢 Campañas publicitarias masivas en nuestro Instagram oficial.",
+"🔍 Análisis avanzado de audiencia y trayectoria."
+]
+}
+};
+
+function showTab(id) {
+const data = services[id];
+const panel = document.getElementById('detail-content');
+panel.style.opacity = '0';
+setTimeout(() => {
+panel.innerHTML = `
+<h3 class="text-xl font-bold text-indigo-600 mb-4">${data.title}</h3>
+<p class="text-gray-700 text-sm md:text-lg mb-6 leading-relaxed">${data.content}</p>
+<ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-base">
+${data.items.map(i => `<li class="flex items-center text-gray-600"><span class="mr-2 text-indigo-500 font-bold">✔</span> ${i}</li>`).join('')}
+</ul>
+`;
+panel.style.opacity = '1';
+}, 200);
+
+['dist', 'verif', 'ads', 'edu'].forEach(key => {
+const card = document.getElementById('card-' + key);
+if (key === id) {
+card.classList.add('border-indigo-600', 'bg-indigo-50');
+} else {
+card.classList.remove('border-indigo-600', 'bg-indigo-50');
+card.classList.add('border-gray-200');
+}
+});
+}
+
+function switchProfile(type) {
+const data = profiles[type];
+const list = document.getElementById('profile-list');
+const btnNew = document.getElementById('btn-profile-new');
+const btnPro = document.getElementById('btn-profile-pro');
+
+if (type === 'new') {
+btnNew.classList.add('border-indigo-600', 'bg-indigo-50');
+btnPro.classList.remove('border-indigo-600', 'bg-indigo-50');
+btnPro.classList.add('border-gray-100');
+} else {
+btnPro.classList.add('border-indigo-600', 'bg-indigo-50');
+btnNew.classList.remove('border-indigo-600', 'bg-indigo-50');
+btnNew.classList.add('border-gray-100');
+}
+
+list.innerHTML = data.items.map(item => `<li class="flex items-start">${item}</li>`).join('');
+}
+
+window.onload = function() {
+showTab('dist');
+const ctxRadar = document.getElementById('radarChart').getContext('2d');
+new Chart(ctxRadar, {
+type: 'radar',
+data: {
+labels: ['Precio', 'Gestión Redes', 'Verificación', 'Transparencia', 'Publicidad', 'Educación'],
+datasets: [{
+label: 'Rong Music',
+data: [100, 95, 90, 100, 98, 95],
+backgroundColor: 'rgba(79, 70, 229, 0.2)',
+borderColor: 'rgb(79, 70, 229)',
+}, {
+label: 'Competencia',
+data: [50, 40, 50, 70, 20, 30],
+backgroundColor: 'rgba(148, 163, 184, 0.2)',
+borderColor: 'rgb(148, 163, 184)',
+}]
+},
+options: { 
+responsive: true, 
+maintainAspectRatio: false, 
+plugins: { legend: { labels: { font: { size: 10 } } } },
+scales: { r: { ticks: { display: false }, pointLabels: { font: { size: 9 } } } } 
+}
+});
+
+const ctxReach = document.getElementById('reachChart').getContext('2d');
+new Chart(ctxReach, {
+type: 'line',
+data: {
+labels: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'],
+datasets: [{
+label: 'Crecimiento con Rong Music',
+data: [100, 3500, 12000, 35000, 75000, 150000],
+borderColor: '#818CF8',
+fill: true,
+tension: 0.4,
+borderWidth: 3
+}]
+},
+options: { 
+responsive: true, 
+maintainAspectRatio: false,
+plugins: { legend: { display: false } },
+scales: { x: { grid: { display: false }, ticks: { color: '#818CF8' } }, y: { display: false } }
+}
+});
+};
+</script>
+</body>
+</html>
